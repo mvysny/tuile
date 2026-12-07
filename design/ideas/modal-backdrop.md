@@ -1,10 +1,10 @@
 # Modal backdrop — dim the content under an overlay, or cast a shadow
 
 **Status:** seed, not brainstormed. Spun off `D_confirm_window`, whose sizing ruled that a tiny
-yes/no box lost on a busy screen "is really a backdrop problem" — so `ConfirmWindow` has no size floor.
+yes/no box lost on a busy screen "is really a backdrop problem" — so `ConfirmDialog` has no size floor.
 
-**Problem:** a modal `Popup` is separated from the tiled content only by its own border; a one-line
-`ConfirmWindow` mid-screen can go unnoticed.
+**Problem:** a modal `Dialog` is separated from the tiled content only by its own border; a one-line
+`ConfirmDialog` mid-screen can go unnoticed.
 
 **Candidates** (every GUI stack ships at least one):
 - **dim / tint** every non-overlay cell under the topmost modal (`ScreenPane#modal_overlay`);
@@ -22,8 +22,8 @@ yes/no box lost on a busy screen "is really a backdrop problem" — so `ConfirmW
 
 - **`Q_backdrop_site`** — a flush-time transform in `Buffer` vs. a repaint-time style override.
   (`D_color_depth` makes `Buffer#flush` the sole quantization point; a dim there would sit beside it.)
-- **`Q_shadow_owner`** — does a shadow belong to `Overlay` or only `Popup` (`modal?` is `true` only
-  on `Popup`)?
+- **`Q_shadow_owner`** — does a shadow belong to `Overlay` or only `Dialog` (`modal?` is `true` only
+  on `Dialog`)?
 - **`Q_backdrop_theme`** — interaction with themes and with the terminal-default (unset) bg, which
   has no color to darken.
 

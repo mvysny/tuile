@@ -6,10 +6,10 @@ entries are gone — their `D_` entries are their home.
 
 **Counterparts today:** Button, Text/Password/Integer/Number Field (`FloatField`,
 `BigDecimalField`), Text Area, Checkbox, Checkbox Group, Radio Group, Select, Combo Box, Date/Time/
-DateTime Field, Progress Bar, Notification, Dialog / Confirm Dialog (`Popup`, `Window`,
-`ConfirmWindow`), Tabs / TabSheet, Menu Bar, Form Layout + Form Item, Horizontal/Vertical Layout.
+DateTime Field, Progress Bar, Notification, Dialog / Confirm Dialog (`Dialog`,
+`ConfirmDialog`), Tabs / TabSheet, Menu Bar, Form Layout + Form Item, Horizontal/Vertical Layout.
 **List Box** is half-there: `List` has typed items (`D_list_items`) but no multi-select;
-`CheckboxGroup` is the nearest. Tuile-only: `ListDropdown`, `TextView`, `LogWindow`, `Scroller`,
+`CheckboxGroup` is the nearest. Tuile-only: `ListDropdown`, `TextView`, `LogDialog`, `Scroller`,
 `VerticalScrollBar`.
 
 ## Tier 1 — buildable on what exists
@@ -46,7 +46,7 @@ calendar grid, Tooltip), not a second caller of the same kind (`D_overlay`, `D_m
 
 - **Tooltip** — competes with the app's own status line driven from `Screen#on_focus_changed`
   (`D_status_bar`); a framework hint channel may return only as a pulled query.
-- **Card** — overlaps `Window` almost entirely.
+- **Card** — overlaps `Panel` almost entirely.
 - **Avatar / Avatar Group** — initials in a box; little value on a TTY.
 - **Email Field** — leaning reject: its value *is* its input, so no bad-input state
   (`D_bad_input`); it would contribute only a packaged regex.

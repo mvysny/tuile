@@ -70,7 +70,7 @@ working, so it lands in the widget's edit path (`insert_text`, the editing
 - **`Q_readonly_ink`** — web toolkits commonly drop the well on read-only; dropping `INPUT_WELL` costs
   no new token.
 - **`Q_who_asks`** — nobody. The form syncer refused Save, #64 was served by a widget flag,
-  #71's disabled `PickerWindow` option is per-*item* (`disabled_color`, reason inline, gated at the pick),
+  #71's disabled `PickerDialog` option is per-*item* (`disabled_color`, reason inline, gated at the pick),
   and the gestures only inherit the axis. Don't build ahead of a caller.
 
 ## Graduation owes
