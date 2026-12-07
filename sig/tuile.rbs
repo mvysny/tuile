@@ -188,7 +188,7 @@ module Tuile
   #   @return [Integer] width.
   # @!attribute [r] height
   #   @return [Integer] height.
-  class Rect
+  class Rect < Data
     def to_s: () -> String
 
     # _@return_ — true if either {#width} or {#height} is zero or negative.
@@ -272,7 +272,7 @@ module Tuile
   #   @return [Integer] width.
   # @!attribute [r] height
   #   @return [Integer] height.
-  class Size
+  class Size < Data
     ZERO: Size
 
     def to_s: () -> String
@@ -973,7 +973,7 @@ module Tuile
   #   @return [Integer] x coordinate, 0-based.
   # @!attribute [r] y
   #   @return [Integer] y coordinate, 0-based.
-  class Point
+  class Point < Data
     ZERO: Point
 
     def to_s: () -> String
@@ -1111,7 +1111,7 @@ module Tuile
   #   lookups (it fail-fasts on typos); read this directly to enumerate
   #   the tokens. An unresolved theme's values may be derivation Procs.
   #   @return [Hash{Symbol => Color, Proc}]
-  class Theme
+  class Theme < Data
     CHROME_TOKENS: ::Array[Symbol]
     DARK: Theme
     LIGHT: Theme
@@ -1358,13 +1358,16 @@ module Tuile
     # re-reads it each paint.
     # 
     # Immutable.
-    class Ref
+    class Ref < Data
       # Resolves to the concrete {Color} `name` maps to in `theme` — a built-in
       # chrome reader when `name` is one ({Theme.chrome_token?}), else a
       # {#custom} token.
       # 
       # _@param_ `theme`
       def resolve: (Theme theme) -> Color
+
+      # Returns the value of attribute name
+      attr_reader name: Object
     end
   end
 
@@ -2001,7 +2004,7 @@ module Tuile
   #   What separates a number's integer and fractional parts — one grapheme
   #   cluster, one column wide.
   #   @return [String]
-  class Locale
+  class Locale < Data
     MONTHS: ::Array[Integer]
     WEEKDAYS: ::Array[Integer]
     KEYWORDS: ::Array[String]
@@ -3815,7 +3818,7 @@ module Tuile
   #   Fraction::HALF.resolve(Size.new(80, 24))  # => 40x12
   # 
   # Integer arguments are coerced to float, so `Fraction.new(1, 1) == FULL`.
-  class Fraction
+  class Fraction < Data
     HALF: Fraction
     FULL: Fraction
 
@@ -3830,6 +3833,12 @@ module Tuile
     # 
     # _@param_ `reference` — the size to take a fraction of (usually the screen).
     def resolve: (Size reference) -> Size
+
+    # Returns the value of attribute width
+    attr_reader width: Object
+
+    # Returns the value of attribute height
+    attr_reader height: Object
   end
 
   # A UI component which is positioned on the screen and draws characters into
@@ -6632,7 +6641,7 @@ module Tuile
       # @!attribute [r] box
       #   @return [Size, Fraction] the ceiling, border included, resolved as
       #     {Dialog#declared_size} resolves it.
-      class ShrinkToContent
+      class ShrinkToContent < Data
         # _@param_ `box` — see {#box}.
         def initialize: (box: (Size | Fraction)) -> void
 
@@ -6735,7 +6744,7 @@ module Tuile
       # 
       # @!attribute [r] cells
       #   @return [Integer] cell count along the axis.
-      class Fixed
+      class Fixed < Data
         include Tuile::Component::Layout::Constraint
 
         # _@param_ `cells` — cell count along the axis; `>= 0`.
@@ -6759,7 +6768,7 @@ module Tuile
       # 
       # @!attribute [r] percent
       #   @return [Numeric] percentage of the available extent, `0..100`.
-      class Percent
+      class Percent < Data
         include Tuile::Component::Layout::Constraint
 
         # _@param_ `percent` — percentage of the available extent, `0..100`.
@@ -6799,7 +6808,7 @@ module Tuile
       # 
       # @!attribute [r] weight
       #   @return [Integer] relative share of the leftover space.
-      class Expand
+      class Expand < Data
         include Tuile::Component::Layout::Constraint
 
         # _@param_ `weight` — relative share; `>= 1`.
@@ -6827,7 +6836,7 @@ module Tuile
       # says it changed ({Component#invalidate_rows}). A child answering `nil`
       # (it fills) gets `0` rows and a logged warning: it was asked, and has no
       # answer to give. See `D_box_layouts`.
-      class Auto
+      class Auto < Data
         include Tuile::Component::Layout::Constraint
 
         # _@param_ `_available`
@@ -6848,7 +6857,7 @@ module Tuile
       #   @return [Percent] the share being bounded.
       # @!attribute [r] range
       #   @return [Range] the inclusive bounds, in cells.
-      class Clamp
+      class Clamp < Data
         include Tuile::Component::Layout::Constraint
 
         # _@param_ `percent`
@@ -6888,7 +6897,7 @@ module Tuile
       #   @return [Integer] cells inset from the bottom edge.
       # @!attribute [r] left
       #   @return [Integer] cells inset from the left edge.
-      class Insets
+      class Insets < Data
         ZERO: Insets
 
         # _@param_ `positional` — must be empty — see the class doc.
@@ -10325,7 +10334,7 @@ module Tuile
         # @!attribute [r] columns
         #   @return [Integer] terminal cells those characters occupy. Exceeds
         #     {WrappedText#width} only for a single glyph too wide for a row.
-        class Row
+        class Row < Data
           EMPTY: Row
 
           # _@return_ — character index into {WrappedText#text} where the
@@ -13810,7 +13819,7 @@ module Tuile
       # @!attribute [r] disabled_reason
       #   @return [String, nil] why the option can't be picked; `nil` when it
       #     can. A disabled option without a reason is refused.
-      class Option
+      class Option < Data
         # _@param_ `key`
         # 
         # _@param_ `caption`
@@ -16328,7 +16337,7 @@ module Tuile
   # @!attribute [r] light
   #   The theme applied on light terminal backgrounds.
   #   @return [Theme]
-  class ThemeDef
+  class ThemeDef < Data
     DEFAULT: ThemeDef
 
     # _@param_ `dark`
@@ -16519,7 +16528,7 @@ module Tuile
     # 
     # @!attribute [r] key
     #   @return [String] key code.
-    class KeyEvent
+    class KeyEvent < Data
       include Tuile::Event
 
       # _@return_ — key code.
@@ -16539,7 +16548,7 @@ module Tuile
     # @!attribute [r] text
     #   @return [String] the pasted text, `\n`-normalized by
     #     {Keys.normalize_paste}.
-    class PasteEvent
+    class PasteEvent < Data
       include Tuile::Event
 
       # _@param_ `text`
@@ -16555,7 +16564,7 @@ module Tuile
     # 
     # @!attribute [r] error
     #   @return [StandardError] the underlying error.
-    class ErrorEvent
+    class ErrorEvent < Data
       include Tuile::Event
 
       # _@return_ — the underlying error.
@@ -16569,7 +16578,7 @@ module Tuile
     #   @return [Integer] terminal width in columns.
     # @!attribute [r] height
     #   @return [Integer] terminal height in rows.
-    class TTYSizeEvent
+    class TTYSizeEvent < Data
       include Tuile::Event
 
       # _@param_ `width`
@@ -16599,7 +16608,7 @@ module Tuile
     # 
     # @!attribute [r] scheme
     #   @return [Symbol] `:light` or `:dark`.
-    class ColorSchemeEvent
+    class ColorSchemeEvent < Data
       include Tuile::Event
       REPORT: Regexp
 
@@ -16622,7 +16631,7 @@ module Tuile
     # 
     # @!attribute [r] color
     #   @return [Color] the reported background, 24-bit RGB.
-    class BackgroundColorEvent
+    class BackgroundColorEvent < Data
       include Tuile::Event
 
       # _@param_ `key` — key read via {Keys.getkey}.
@@ -16643,7 +16652,7 @@ module Tuile
     # 
     # @!attribute [r] focused
     #   @return [Boolean] true for FocusIn, false for FocusOut.
-    class TerminalFocusEvent
+    class TerminalFocusEvent < Data
       include Tuile::Event
       REPORTING_ON: String
       REPORTING_OFF: String
@@ -18463,7 +18472,7 @@ module Tuile
     # ink is the terminal theme's to pick, and on most light themes it comes out
     # *darker* than normal text (`design/research.md` `R_faint`). Dim with a
     # `fg` color instead.
-    class Style
+    class Style < Data
       DEFAULT: Style
 
       # _@param_ `fg` — coerced via {Color.coerce}.
@@ -18538,7 +18547,7 @@ module Tuile
     #   @return [String] frozen plain text.
     # @!attribute [r] style
     #   @return [Style]
-    class Span
+    class Span < Data
       # _@param_ `text`
       # 
       # _@param_ `style`
